@@ -1,14 +1,14 @@
 # Product REST API
 
-Simple RESTful API built with Laravel and MySQL for technical test purpose.
+RESTful API sederhana menggunakan Laravel dan MySQL untuk keperluan technical test developer.
 
-## Purpose
-This project is created to demonstrate:
-- RESTful API implementation
-- CRUD operations
-- Relational database usage
-- Clean project structure & code quality
-- Git usage and API documentation
+## Tujuan
+Project ini dibuat untuk menunjukkan kemampuan dalam:
+- Pembuatan RESTful API
+- Implementasi CRUD (Create, Read, Update, Delete)
+- Penggunaan database relasional (MySQL)
+- Struktur project yang rapi dan code quality
+- Penggunaan Git serta dokumentasi API
 
 ## Tech Stack
 - PHP 8
@@ -16,44 +16,65 @@ This project is created to demonstrate:
 - MySQL
 - Postman
 
-## Installation & Setup
-1. Clone this repository
-2. Run `composer install`
-3. Copy `.env.example` to `.env`
-4. Configure database in `.env`
-5. Run `php artisan key:generate`
-6. Run `php artisan migrate`
-7. Run `php artisan serve`
+## Instalasi & Setup
+1. Clone repository
+2. Jalankan perintah `composer install`
+3. Copy file `.env.example` menjadi `.env`
+4. Sesuaikan konfigurasi database pada file `.env`
+5. Jalankan `php artisan key:generate`
+6. Jalankan `php artisan migrate`
+7. Jalankan server dengan `php artisan serve`
 
 ## Base URL
 http://127.0.0.1:8000/api
 
-## API Endpoints
-### Get all products
+
+## Daftar Endpoint API
+
+### Ambil semua produk
 GET /products
 
-### Get product by ID
+### Ambil produk berdasarkan ID
 GET /products/{id}
 
-### Create product
-POST /products
+Contoh request:
+GET http://127.0.0.1:8000/api/products/1
 
-Request body:
+Contoh response (sukses):
 ```json
+{
+  "id": 1,
+  "name": "Laptop Asus",
+  "price": 12000000,
+  "description": "Laptop gaming",
+  "created_at": "2026-02-07T12:11:30.000000Z",
+  "updated_at": "2026-02-07T12:11:30.000000Z"
+} 
+```
+Contoh response (data tidak ditemukan):
+``` json
+{
+  "success": false,
+  "message": "Product not found"
+}
+```
+
+### Tambah produk
+POST /products
+Request body:
+
+``` json
 {
   "name": "Laptop Asus",
   "price": 12000000,
   "description": "Laptop gaming"
 }
+```
 
-Update product
+### Update produk
 PUT /products/{id}
 
-Delete product
+### Hapus produk
 DELETE /products/{id}
 
-Error Response Example
-{
-  "success": false,
-  "message": "Product not found"
-}
+
